@@ -8,6 +8,8 @@ from PIL import Image
 import matplotlib
 matplotlib.use('Agg')  # 强制使用非交互式后端，禁用窗口渲染
 
+import time
+t0 = time.time()
 
 adcData = io.loadmat('adc_data.mat')
 adcData = adcData['adcData']
@@ -118,3 +120,6 @@ plt.gca().yaxis.set_major_locator(plt.NullLocator())
 plt.subplots_adjust(top=1, bottom=0, right=1, left=0, hspace=0, wspace=0)
 plt.margins(0, 0)
 plt.savefig('VT.jpg', transparent=True, dpi=1, pad_inches=0)
+
+t1 = time.time()
+print(f'Original RDimaging.py cost time: {t1 - t0:.4f} s.')

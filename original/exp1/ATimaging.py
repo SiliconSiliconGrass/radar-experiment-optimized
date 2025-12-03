@@ -7,6 +7,9 @@ import cv2
 import matplotlib
 matplotlib.use('Agg')  # 强制使用非交互式后端，禁用窗口渲染
 
+import time
+t0 = time.time()
+
 adcData = io.loadmat('adcData.mat')
 # cluster_data = io.loadmat('F:\本科毕设—双频干涉SAR\现有代码\干涉数据\\net_output1.mat')
 adcData = adcData['adcData']
@@ -139,3 +142,6 @@ plt.gca().yaxis.set_major_locator(plt.NullLocator())
 plt.subplots_adjust(top=1, bottom=0, right=1, left=0, hspace=0, wspace=0)
 plt.margins(0, 0)
 plt.savefig('AT_FY.jpg', transparent=True, dpi=1, pad_inches=0)
+
+t1 = time.time()
+print(f'Original ATimaging.py cost time: {t1 - t0:.4f} s.')

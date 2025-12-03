@@ -1,5 +1,6 @@
 import numpy as np
 import scipy.io as sio
+import time
 
 def bin2mat(input_file: str, output_file: str, num_RX: int = 4, num_ADCSamples: int = 256):
     '''
@@ -38,4 +39,7 @@ def bin2mat(input_file: str, output_file: str, num_RX: int = 4, num_ADCSamples: 
     sio.savemat(output_file, adc_Data)
 
 if __name__ == "__main__":
+    t0 = time.time()
     bin2mat('adc_data_Raw_0.bin', 'adc_data_new.mat', num_RX = 4, num_ADCSamples = 256)
+    t1 = time.time()
+    print(f'Optimized bin2mat.py cost time: {t1 - t0:.4f} s.')

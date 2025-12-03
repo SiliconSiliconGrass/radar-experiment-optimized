@@ -1,5 +1,8 @@
 import numpy as np
 import scipy.io as sio
+import time
+
+t0 = time.time()
 
 num_ADCSamples = 256
 num_RX = 4
@@ -38,3 +41,6 @@ for ii in range(4):
 adc_Data = {'adcData':adcData}
 # np.save('adcData', adcData)
 sio.savemat('adc_data.mat', adc_Data)
+
+t1 = time.time()
+print(f'Original bin2mat.py cost time: {t1 - t0:.4f} s.')

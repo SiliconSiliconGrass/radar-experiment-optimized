@@ -1,12 +1,12 @@
 import numpy as np
 from scipy import signal, ndimage
 
-def cfar(signal):
+def cfar(signal, n_train = 10, n_guard = 5, Pfa = 1e-10):
     N = len(signal)
     signal_cfar = np.zeros(N)
-    Pfa = 1e-10
-    n_train = 10  # 一侧的参考单元长度
-    n_guard = 5  # 一侧的保护单元的长度
+    # Pfa = 1e-10
+    # n_train = 10  # 一侧的参考单元长度
+    # n_guard = 5  # 一侧的保护单元的长度
 
     for i in range(N):
         if n_train + n_guard < i < N - n_train - n_guard:
@@ -129,30 +129,37 @@ def cfar_scipy_with_edge(signal_data, n_train=10, n_guard=5, Pfa=1e-10):
 if __name__ == "__main__":
     # 生成测试数据
     np.random.seed(1142)
-    signal_data = 1 * np.sin(3 * np.linspace(0, 10, 1000)) + 0.1 * np.random.randn(1000)
+    # signal_data = 1 * np.sin(3 * np.linspace(0, 10, 1000)) + 0.1 * np.random.randn(1000)
+    def gaussian_pulse(t, center=5, amplitude=1, width=1):
+        return amplitude * np.exp(-((t - center) / width) ** 2)
+
+    t = np.linspace(0, 1000, 1000)
+    signal_data = gaussian_pulse(t, center=600, amplitude=2, width=5) + gaussian_pulse(t, center=300, amplitude=0.5, width=5) + 0.05 * np.random.randn(1000)
     
-    # 应用CFAR
     import time
 
+    Pfa = 1e-6
+
+    # 应用CFAR
     t0 = time.time()
-    threshold1 = cfar_scipy(signal_data)
+    threshold1 = cfar(signal_data, Pfa = Pfa)
     t1 = time.time()
-    threshold2 = cfar(signal_data)
+    threshold2 = cfar_scipy(signal_data, Pfa = Pfa)
     t2 = time.time()
-    threshold3 = cfar_scipy_with_edge(signal_data)
+    threshold3 = cfar_scipy_with_edge(signal_data, Pfa = Pfa)
     t3 = time.time()
 
-    print('CFAR scipy time: ', t1 - t0)
-    print('CFAR time: ', t2 - t1)
-    print('CFAR time: ', t3 - t2)
+    print(f'CFAR original time: {t1 - t0:.4f} s.')
+    print(f'CFAR scipy time: {t2 - t1:.4f} s.')
+    print(f'CFAR scipy with edge processing time: {t3 - t2:.4f} s.')
     
     # 可视化结果
     import matplotlib.pyplot as plt
     plt.figure(figsize=(12, 6))
     plt.plot(signal_data, label='Original Signal')
-    plt.plot(threshold1, label='CFAR Threshold1')
-    plt.plot(threshold2, label='CFAR Threshold2')
-    plt.plot(threshold3, label='CFAR Threshold3')
+    plt.plot(threshold1, label='CFAR - original')
+    plt.plot(threshold2, label='CFAR - scipy')
+    plt.plot(threshold3, label='CFAR - scipy with edge processing')
 
     plt.legend()
     plt.title('CFAR Detection')
