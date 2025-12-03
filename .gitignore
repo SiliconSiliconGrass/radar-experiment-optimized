@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+.idea/
+.vscode/
+*.bin
+*.mat
+*.jpg
+*.pdf
+*.docx
+*.pptx
